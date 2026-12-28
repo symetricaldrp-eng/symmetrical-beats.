@@ -70,7 +70,7 @@ export default function Home() {
   return (
     <main>
       <nav className="navbar">
-        <a href="#top" className="logo">SYMMETRICAL<span>.</span></a>
+        <a href="#top" className="logo">SYMMETRICAL SHOP<span>.</span></a>
         <div className={"navlinks " + (menu ? "show" : "")}>
           <a href="#beats" onClick={() => setMenu(false)}>BEATS</a>
           <a href="#licenses" onClick={() => setMenu(false)}>LICENSING</a>
@@ -115,7 +115,7 @@ export default function Home() {
             return (
               <article className="beat-card" key={beat.id}>
                 <div className={"cover " + beat.color}>
-                  <span className="cover-mark">S.</span><span className="cover-name">{beat.title}</span><span className="cover-sub">SYMMETRICAL AUDIO</span>
+                  <span className="cover-mark">S.</span><span className="cover-name">{beat.title}</span><span className="cover-sub">SYMMETRICAL SHOP AUDIO</span>
                 </div>
                 <div className="beat-info">
                   <div><h3>{beat.title}</h3><p>{beat.genre} · {beat.bpm} BPM · {beat.key}</p></div>
@@ -159,14 +159,14 @@ export default function Home() {
       </section>
 
       <footer id="contact">
-        <a href="#top" className="logo">SYMMETRICAL<span>.</span></a>
+        <a href="#top" className="logo">SYMMETRICAL SHOP<span>.</span></a>
         <p>INDEPENDENT SOUND. UNLIMITED VISION.</p>
         <div className="socials">
           <a href="https://www.instagram.com/symmetrical_drp" target="_blank" rel="noopener noreferrer" aria-label="SYMMETRICAL on Instagram">INSTAGRAM</a>
           <a href="https://youtube.com/@symmetricaldrp" target="_blank" rel="noopener noreferrer" aria-label="SYMMETRICAL on YouTube">YOUTUBE</a>
           <a href="https://www.tiktok.com/@symmetrical_drp" target="_blank" rel="noopener noreferrer" aria-label="SYMMETRICAL on TikTok">TIKTOK</a>
         </div>
-        <small>© {new Date().getFullYear()} SYMMETRICAL. ALL RIGHTS RESERVED.</small>
+        <small>© {new Date().getFullYear()} SYMMETRICAL SHOP. ALL RIGHTS RESERVED.</small>
       </footer>
 
       {cartOpen && (
