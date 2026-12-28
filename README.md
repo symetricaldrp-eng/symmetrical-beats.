@@ -1,4 +1,4 @@
-# SYMMETRICAL Beat Store
+# Symmetrical Shop
 
 Next.js 15 beat-store starter with selectable beat licenses and Stripe / PayPal checkout routes.
 
