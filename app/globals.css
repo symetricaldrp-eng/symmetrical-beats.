@@ -365,3 +365,10 @@ footer > small { color: #75677f; font-size: 9px; letter-spacing: 1px; }
 .checkout-error { color:#ff9eae; font-size:12px; line-height:1.5; }
 .cart-footnote { margin-top:25px; border-top:1px solid #30213e; padding-top:18px; }
 @media (max-width:760px) { .cart-drawer { padding:24px 20px; } }
+
+
+/* Stripe embedded Checkout Form */
+.stripe-embedded-checkout { margin-top:24px; padding:20px; background:#fff; border-radius:8px; color:#30313d; }
+.stripe-embedded-checkout h3 { color:#17121f; font-size:17px; margin:10px 0 18px; letter-spacing:1px; }
+#stripe-checkout-form { min-height:220px; }
+.back-to-bag { margin-top:18px; padding:12px 16px; border:1px solid #67418b; background:#100a18; color:#fff; font-size:10px; letter-spacing:1px; }
