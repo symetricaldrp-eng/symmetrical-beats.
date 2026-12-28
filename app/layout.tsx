@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SYMMETRICAL | Official Beat Store",
+  title: "Symmetrical Shop | Official Beat Store",
   description:
     "Premium beats, music licensing and artist collaborations.",
 };
