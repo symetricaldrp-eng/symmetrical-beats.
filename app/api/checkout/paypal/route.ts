@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const orderResponse = await fetch(origin + "/v2/checkout/orders", {
       method: "POST",
       headers: { Authorization: "Bearer " + tokenData.access_token, "Content-Type": "application/json" },
-      body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "EUR", value: total, breakdown: { item_total: { currency_code: "EUR", value: total } } }, items, description: "SYMMETRICAL beat license purchase" }], application_context: { brand_name: "SYMMETRICAL", user_action: "PAY_NOW", return_url: baseUrl + "/api/checkout/paypal/capture", cancel_url: baseUrl + "/?checkout=cancelled" } }),
+      body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "EUR", value: total, breakdown: { item_total: { currency_code: "EUR", value: total } } }, items, description: "SYMMETRICAL beat license purchase" }], application_context: { brand_name: "Symmetrical Shop", user_action: "PAY_NOW", return_url: baseUrl + "/api/checkout/paypal/capture", cancel_url: baseUrl + "/?checkout=cancelled" } }),
     });
     const order = await orderResponse.json();
     if (!orderResponse.ok) throw new Error(order.message || "PayPal order creation failed.");
