@@ -1,6 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+declare global {
+  interface Window {
+    Stripe?: (publishableKey: string) => {
+      initCheckoutFormSdk: (options: { clientSecret: string; appearance: Record<string, unknown> }) => {
+        createForm: (options: { layout: "expanded" }) => {
+          mount: (selector: string) => void;
+          on: (event: "confirm", callback: (event: unknown) => void) => void;
+          unmount?: () => void;
+        };
+        loadActions: () => Promise<{ type: string; actions?: { confirm: (options: { formConfirmEvent: unknown }) => Promise<unknown> } }>;
+      };
+    };
+  }
+}
 
 type LicenseId = "mp3" | "wav" | "exclusive";
 type License = { id: LicenseId; name: string; price: number; details: string };
@@ -32,6 +47,72 @@ export default function Home() {
   const [cartOpen, setCartOpen] = useState(false);
   const [busy, setBusy] = useState<"stripe" | "paypal" | null>(null);
   const [checkoutError, setCheckoutError] = useState("");
+  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
+  const stripeFormRef = useRef<{ unmount?: () => void } | null>(null);
+
+
+  useEffect(() => {
+    if (!stripeClientSecret) return;
+    let cancelled = false;
+    let mountedForm: { unmount?: () => void } | null = null;
+
+    const mountStripeForm = async () => {
+      const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+      if (!publishableKey || !window.Stripe) {
+        setCheckoutError("Stripe Checkout Form could not load. Check NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY and reload the page.");
+        return;
+      }
+
+      const stripe = window.Stripe(publishableKey);
+      const checkout = stripe.initCheckoutFormSdk({
+        clientSecret: stripeClientSecret,
+        appearance: {
+          theme: "stripe",
+          labels: "auto",
+          inputs: "spaced",
+          variables: {
+            borderRadius: "4px",
+            colorBackground: "#ffffff",
+            colorDanger: "#df1b41",
+            colorPrimary: "#783bc0",
+            colorSuccess: "#00c853",
+            colorText: "#30313d",
+            fontFamily: "default",
+            fontSizeBase: "16px",
+            spacingUnit: "4px",
+          },
+        },
+      });
+      const form = checkout.createForm({ layout: "expanded" });
+      mountedForm = form;
+      stripeFormRef.current = form;
+      form.mount("#stripe-checkout-form");
+
+      const loadActionsResult = await checkout.loadActions();
+      if (cancelled) return;
+      if (loadActionsResult.type === "success" && loadActionsResult.actions) {
+        form.on("confirm", async (event) => {
+          try {
+            await loadActionsResult.actions!.confirm({ formConfirmEvent: event });
+          } catch (error) {
+            setCheckoutError(error instanceof Error ? error.message : "Payment confirmation failed. Please try again.");
+          }
+        });
+      } else {
+        setCheckoutError("Stripe could not prepare the payment form. Please try again.");
+      }
+    };
+
+    mountStripeForm().catch((error) => {
+      setCheckoutError(error instanceof Error ? error.message : "Stripe Checkout Form could not be loaded.");
+    });
+
+    return () => {
+      cancelled = true;
+      mountedForm?.unmount?.();
+      stripeFormRef.current = null;
+    };
+  }, [stripeClientSecret]);
 
   const filtered = genre === "All" ? beats : beats.filter((beat) => beat.genre === genre);
   const total = useMemo(
@@ -59,7 +140,14 @@ export default function Home() {
         body: JSON.stringify({ items: cart.map((item) => ({ beatId: item.beat.id, license: item.license })) }),
       });
       const data = await response.json();
-      if (!response.ok || !data.url) throw new Error(data.error || "Checkout could not be started. Please try again.");
+      if (!response.ok) throw new Error(data.error || "Checkout could not be started. Please try again.");
+      if (provider === "stripe") {
+        if (!data.client_secret) throw new Error("Stripe did not return a Checkout Form client secret.");
+        setStripeClientSecret(data.client_secret);
+        setBusy(null);
+        return;
+      }
+      if (!data.url) throw new Error("PayPal did not return a checkout link.");
       window.location.assign(data.url);
     } catch (error) {
       setCheckoutError(error instanceof Error ? error.message : "Checkout could not be started.");
@@ -176,7 +264,14 @@ export default function Home() {
               <div><div className="eyebrow">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2></div>
               <button className="close-cart" onClick={() => setCartOpen(false)} aria-label="Close bag">×</button>
             </div>
-            {!cart.length ? <p className="empty-cart">Your bag is empty. Find a beat and choose a license to get started.</p> : (
+            {stripeClientSecret ? (
+              <section className="stripe-embedded-checkout">
+                <div className="eyebrow">SECURE STRIPE CHECKOUT</div>
+                <h3>COMPLETE YOUR PAYMENT</h3>
+                <div id="stripe-checkout-form" />
+                <button className="back-to-bag" onClick={() => setStripeClientSecret(null)}>BACK TO BAG</button>
+              </section>
+            ) : !cart.length ? <p className="empty-cart">Your bag is empty. Find a beat and choose a license to get started.</p> : (
               <>
                 <div className="cart-items">
                   {cart.map((item) => {
