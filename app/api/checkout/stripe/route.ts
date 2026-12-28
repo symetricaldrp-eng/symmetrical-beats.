@@ -25,19 +25,23 @@ export async function POST(request: Request) {
       lineItems.push({ quantity: 1, price_data: { currency: "eur", unit_amount: license.amount, product_data: { name: beat.title + " — " + license.name, description: license.description } } });
       orderItems.push(beat.title + ":" + item.license);
     }
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-03-25.dahlia" });
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
     const session = await stripe.checkout.sessions.create({
+      ui_mode: "form",
       mode: "payment",
       payment_method_types: ["card"],
       line_items: lineItems,
-      billing_address_collection: "required",
-      success_url: baseUrl + "/?checkout=success&session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: baseUrl + "/?checkout=cancelled",
+      billing_address_collection: "auto",
+      phone_number_collection: { enabled: false },
+      automatic_tax: { enabled: false },
+      submit_type: "auto",
+      integration_identifier: "custom_embedded_web_0001",
+      return_url: baseUrl + "/?checkout=success&session_id={CHECKOUT_SESSION_ID}",
       metadata: { items: orderItems.join(",").slice(0, 500) },
     });
-    if (!session.url) return NextResponse.json({ error: "Stripe did not return a checkout link." }, { status: 502 });
-    return NextResponse.json({ url: session.url });
+    if (!session.client_secret) return NextResponse.json({ error: "Stripe did not return a Checkout Form client secret." }, { status: 502 });
+    return NextResponse.json({ client_secret: session.client_secret });
   } catch (error) {
     console.error("Stripe checkout error", error);
     return NextResponse.json({ error: "Unable to create Stripe checkout. Check your Stripe configuration." }, { status: 500 });
