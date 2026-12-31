@@ -208,18 +208,26 @@ export default function Home() {
       <div className="social-links"><a href="https://www.instagram.com/symmetrical_drp" target="_blank" rel="noreferrer" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="SoundCloud">☁</a><a href="#" aria-label="X">𝕏</a><p>YOUR SOUND. YOUR SIGNATURE.</p></div>
     </footer>
 
-    {cartOpen&&<div className="cart-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}>
-      <div className="cart-heading"><div><div className="gold-overline">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2><p className="cart-subtitle">Your selected beats and licenses</p></div><button className="close-cart" onClick={()=>setCartOpen(false)} aria-label="Close bag">×</button></div>
-      {stripeClientSecret?<section className="stripe-embedded-checkout"><div className="gold-overline">SECURE STRIPE CHECKOUT</div><h3>COMPLETE YOUR PAYMENT</h3><div id="stripe-checkout-form"/><button className="back-to-bag" onClick={()=>setStripeClientSecret(null)}>BACK TO BAG</button></section>:!cart.length?<p className="empty-cart">Your bag is empty. Explore the beats and add a license to continue.</p>:<>
-        <div className="cart-items">{cart.map(item=>{const license=licenses.find(l=>l.id===item.license)!;return <div className="cart-item" key={item.beat.id}><div className="cart-item-info"><strong>{item.beat.title}</strong><label className="cart-license-label">LICENSE<select value={item.license} aria-label={"Change license for "+item.beat.title} onChange={e=>changeCartLicense(item.beat.id,e.target.value as LicenseId)}>{licenses.map(option=><option key={option.id} value={option.id}>{option.name} · {money(option.price)}</option>)}</select></label><button className="remove-item" onClick={()=>removeFromCart(item.beat.id)}>REMOVE ITEM</button></div><strong className="cart-item-price">{money(license.price)}</strong></div>})}</div><button className="clear-cart" onClick={clearCart}>CLEAR BAG</button>
-        <div className="cart-total"><span>TOTAL</span><strong>{money(total)}</strong></div>
-        <p className="payment-note">Secure checkout. Available payment methods depend on device, browser and domain verification. Your bag is saved on this device.</p>
-        <button className="checkout-button" disabled={!!busy} onClick={()=>checkout("stripe")}>{busy==="stripe"?"CONNECTING TO STRIPE…":"PAY WITH CARD / APPLE PAY"}</button>
-        <button className="paypal-button" disabled={!!busy} onClick={()=>checkout("paypal")}>{busy==="paypal"?"CONNECTING TO PAYPAL…":"CHECK OUT WITH PAYPAL"}</button>
+    {cartOpen&&<div className="cart-backdrop bag-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer bag-drawer" onClick={e=>e.stopPropagation()}>
+      <div className="bag-topline"><span>SYMMETRICAL / CHECKOUT</span><button className="bag-close" onClick={()=>setCartOpen(false)} aria-label="Close shopping bag">×</button></div>
+      <div className="bag-title-row"><div><div className="gold-overline">YOUR SELECTION</div><h2>SHOPPING BAG</h2><p>{cart.length} {cart.length===1?"beat":"beats"} selected for your next release</p></div><div className="bag-count">{cart.length.toString().padStart(2,"0")}</div></div>
+      {stripeClientSecret?<section className="stripe-embedded-checkout"><div className="gold-overline">SECURE STRIPE CHECKOUT</div><h3>COMPLETE YOUR PAYMENT</h3><div id="stripe-checkout-form"/><button className="back-to-bag" onClick={()=>setStripeClientSecret(null)}>BACK TO BAG</button></section>:!cart.length?<div className="bag-empty"><div className="bag-empty-icon">♬</div><h3>YOUR NEXT SOUND STARTS HERE</h3><p>Your bag is empty. Browse the collection and choose a beat to get started.</p><button onClick={()=>setCartOpen(false)}>EXPLORE BEATS <span>→</span></button></div>:<>
+        <div className="bag-list-heading"><span>YOUR BEATS</span><button onClick={clearCart}>CLEAR BAG</button></div>
+        <div className="cart-items bag-items">{cart.map(item=>{const license=licenses.find(l=>l.id===item.license)!;return <article className="cart-item bag-item" key={item.beat.id}>
+          <img className="bag-thumb" src={"/beat-cover-"+Math.min(item.beat.id,5)+".svg"} alt=""/>
+          <div className="bag-item-info"><div className="bag-item-title">{item.beat.title}</div><div className="bag-item-meta">{item.beat.genre} <span>·</span> {item.beat.bpm} BPM <span>·</span> {item.beat.key}</div>
+            <label className="cart-license-label bag-license-label">LICENSE<select value={item.license} aria-label={"Change license for "+item.beat.title} onChange={e=>changeCartLicense(item.beat.id,e.target.value as LicenseId)}>{licenses.map(option=><option key={option.id} value={option.id}>{option.name} · {money(option.price)}</option>)}</select></label>
+            <button className="remove-item bag-remove" onClick={()=>removeFromCart(item.beat.id)}>REMOVE FROM BAG</button>
+          </div><strong className="cart-item-price bag-item-price">{money(license.price)}</strong>
+        </article>})}</div>
+        <div className="bag-summary"><div><span>ITEMS</span><strong>{cart.length}</strong></div><div className="bag-total"><span>ORDER TOTAL</span><strong>{money(total)}</strong></div><p>Digital delivery · Secure payment · Licence agreement included</p></div>
+        <button className="checkout-button bag-stripe-button" disabled={!!busy} onClick={()=>checkout("stripe")}>{busy==="stripe"?"CONNECTING TO STRIPE…":"PAY WITH CARD / APPLE PAY"}</button>
+        <button className="paypal-button bag-paypal-button" disabled={!!busy} onClick={()=>checkout("paypal")}>{busy==="paypal"?"CONNECTING TO PAYPAL…":"CHECK OUT WITH PAYPAL"}</button>
         {checkoutError&&<p className="checkout-error" role="alert">{checkoutError}</p>}
-        <button className="continue-shopping" onClick={()=>setCartOpen(false)}>CONTINUE SHOPPING</button>
+        <button className="continue-shopping bag-continue" onClick={()=>setCartOpen(false)}>← CONTINUE SHOPPING</button>
+        <p className="payment-note bag-secure-note">Your bag is saved on this device. Payment methods shown depend on browser, device and domain verification.</p>
       </>}
-      <p className="cart-footnote">Exclusive purchases require acceptance of the separate exclusive-rights agreement before delivery. Earlier valid non-exclusive licenses remain active under their original terms.</p>
+      <p className="cart-footnote bag-legal-note">Exclusive purchases require acceptance of the separate exclusive-rights agreement before delivery. Earlier valid non-exclusive licenses remain active under their original terms.</p>
     </aside></div>}
   </main>;
 }
