@@ -46,3 +46,22 @@
 .service-bar{min-height:75px}
 @media(max-width:900px){.store-header{grid-template-columns:190px 1fr 120px}.beat-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.beat-details{padding:7px}.beat-buy-row button{width:25px;height:25px}}
 @media(max-width:650px){.store-header{grid-template-columns:145px 1fr}.beat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual-hero{height:470px;min-height:470px}.hero-inner{padding-top:75px}.hero-inner h1{font-size:34px}.search-overlay{top:72px;right:4%}}
+
+
+/* Shopping bag usability and license selection */
+.beat-license-label{display:block;margin:7px 10px 10px;color:#c6a45e;font-size:8px;letter-spacing:1px}
+.beat-license{display:block;width:100%;margin:5px 0 0;padding:7px 8px;background:#0b0a08;border:1px solid #6b512b;border-radius:3px;color:#eee0c2;font-size:10px;outline:none}
+.beat-license:focus,.cart-license-label select:focus{border-color:#e7bd68;box-shadow:0 0 0 2px #d6a64a25}
+.cart-heading{align-items:flex-start}
+.cart-subtitle{margin:7px 0 0;color:#a89d8a;font-size:11px;letter-spacing:.2px}
+.cart-item{align-items:flex-start}
+.cart-item-info{flex:1;min-width:0}
+.cart-license-label{display:block;margin:12px 0;color:#b9a57c;font-size:8px;letter-spacing:1px}
+.cart-license-label select{display:block;width:100%;margin-top:6px;padding:10px 9px;background:#080807;border:1px solid #554329;border-radius:3px;color:#f2e7d2;font-size:10px}
+.cart-item-price{padding-top:2px;font-size:15px}
+.remove-item{color:#d5a85b;text-transform:uppercase;letter-spacing:1px}
+.clear-cart,.continue-shopping{width:100%;padding:11px;margin:2px 0 12px;border:1px solid #65502f;background:transparent;color:#d9b66d;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.clear-cart:hover,.continue-shopping:hover{background:#241b0e;border-color:#d4a84e}
+.continue-shopping{margin-top:14px;color:#d8d0c0}
+.cart-drawer{overscroll-behavior:contain}
+@media(max-width:650px){.cart-drawer{padding:22px 18px}.cart-item{gap:10px}.cart-license-label select{font-size:9px}.beat-license-label{margin-left:7px;margin-right:7px}.beat-license{font-size:9px}}
