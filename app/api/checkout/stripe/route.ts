@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
 const catalog: Record<number, { title: string }> = {
-  1: { title: "MIDNIGHT" }, 2: { title: "AFTER HOURS" }, 3: { title: "NO LIMITS" },
+  1: { title: "MIDNIGHT" }, 2: { title: "NO LIMITS" }, 3: { title: "AFTER HOURS" },
   4: { title: "DREAM STATE" }, 5: { title: "DARK MATTER" }, 6: { title: "SLOW MOTION" },
 };
 const licenseCatalog = {
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       automatic_tax: { enabled: false },
       submit_type: "auto",
       integration_identifier: "custom_embedded_web_0001",
-      return_url: baseUrl + "/?checkout=success&session_id={CHECKOUT_SESSION_ID}",
+      return_url: baseUrl + "/purchase-complete?provider=stripe&session_id={CHECKOUT_SESSION_ID}",
       metadata: { items: orderItems.join(",").slice(0, 500) },
     });
     if (!session.client_secret) return NextResponse.json({ error: "Stripe did not return a Checkout Form client secret." }, { status: 502 });
