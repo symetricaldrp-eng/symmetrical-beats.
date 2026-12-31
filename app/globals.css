@@ -125,3 +125,37 @@
  .bag-license-label select{max-width:100%;font-size:9px}
  .bag-summary{padding:14px}
 }
+
+/* Post-purchase exclusive ownership agreement */
+.agreement-page{min-height:100vh;padding:48px 20px 80px;background:radial-gradient(ellipse at 50% 0%,#2b1d0b 0%,#0a0907 42%,#050505 100%);color:#f3eee4}
+.agreement-shell{max-width:850px;margin:0 auto}
+.agreement-brand{display:block;margin-bottom:58px;color:#e5c27b;text-decoration:none;text-align:center;font-size:19px;letter-spacing:7px}
+.agreement-brand span{display:block;margin-top:8px;color:#a89c87;font-size:9px;letter-spacing:5px}
+.agreement-kicker{color:#d7ad5e;font-size:10px;font-weight:700;letter-spacing:2px}
+.agreement-shell>h1{margin:16px 0;font-size:clamp(29px,5vw,47px);line-height:1.13;letter-spacing:1px}
+.agreement-shell>h1 em{color:#d9ad5e;font-style:normal}
+.agreement-intro{max-width:720px;color:#b9ae9d;font-size:14px;line-height:1.8}
+.agreement-purchase{display:grid;grid-template-columns:130px 1fr;gap:12px 20px;margin:30px 0;padding:22px;border:1px solid #6b512b;background:linear-gradient(110deg,#17120b,#0b0a08)}
+.agreement-purchase span{color:#b99a61;font-size:9px;letter-spacing:1.5px}
+.agreement-purchase strong{font-size:11px;letter-spacing:.6px}
+.agreement-clauses{border-top:1px solid #4e3a1f}
+.agreement-clauses section{padding:18px 0;border-bottom:1px solid #302719}
+.agreement-clauses h2,.agreement-sign h2{margin:0 0 8px;color:#e3bd70;font-size:13px;letter-spacing:1px}
+.agreement-clauses p,.agreement-sign p{margin:0;color:#c3b9a9;font-size:12px;line-height:1.85}
+.agreement-sign{margin-top:30px;padding:26px;border:1px solid #896832;background:linear-gradient(130deg,#17130d,#0a0907)}
+.agreement-sign>p{margin-bottom:20px}
+.agreement-sign>label:not(.agreement-check){display:block;margin:14px 0;color:#d5b36f;font-size:9px;letter-spacing:1.3px}
+.agreement-sign input:not([type=checkbox]){display:block;width:100%;margin-top:7px;padding:13px;background:#050505;border:1px solid #514027;color:#fff;font-size:13px}
+.agreement-check{display:flex;align-items:flex-start;gap:10px;margin:20px 0;color:#c9beac;font-size:11px;line-height:1.6}
+.agreement-check input{margin-top:3px;accent-color:#c99b4d}
+.agreement-sign button,.agreement-state>a{display:inline-block;padding:15px 23px;border:1px solid #e1b85f;background:linear-gradient(110deg,#9b702e,#edc46f);color:#100d08;font-size:10px;font-weight:800;letter-spacing:1.2px;text-decoration:none}
+.agreement-sign button:disabled{opacity:.45;cursor:not-allowed}
+.agreement-form-error,.agreement-error{color:#f0a29a}
+.agreement-disclaimer,.agreement-small{margin-top:20px;color:#8e8474;font-size:10px;line-height:1.7}
+.agreement-state{max-width:650px;margin:70px auto;padding:40px 25px;text-align:center;border:1px solid #75572d;background:#100e0a}
+.agreement-state h1{color:#e6c174;font-size:27px;letter-spacing:1.5px}
+.agreement-state p{color:#c3b9a9;font-size:13px;line-height:1.8}
+.agreement-success{display:grid;place-items:center;width:55px;height:55px;margin:0 auto 20px;border:1px solid #c9a15c;border-radius:50%;color:#eac16e;font-size:28px}
+.agreement-spinner{width:28px;height:28px;margin:0 auto 15px;border:2px solid #6c522c;border-top-color:#e3bd70;border-radius:50%;animation:agreement-spin .8s linear infinite}
+@keyframes agreement-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.agreement-page{padding:30px 15px 55px}.agreement-brand{margin-bottom:38px;letter-spacing:4px}.agreement-purchase{grid-template-columns:1fr;gap:6px}.agreement-purchase strong{margin-bottom:8px}.agreement-sign{padding:18px}}
