@@ -28,7 +28,7 @@
   <rect x="548" y="135" width="10" height="34" rx="5"/>
 </g>
 <text x="380" y="320" fill="url(#gold)" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" letter-spacing="15">SYMMETRICAL</text>
-<path d="M70 350h90m470 0h60" stroke="url(#gold)" stroke-width="2"/>
+<path d="M62 345H205 M555 345H698" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
 <text x="380" y="357" fill="url(#gold)" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" letter-spacing="10">MUSIC PRODUCTIONS</text>
 <path d="M380 374 L389 389 L380 404 L371 389 Z" fill="url(#gold)" filter="url(#gold-glow)"/>
 </svg>
