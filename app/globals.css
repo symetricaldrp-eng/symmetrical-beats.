@@ -65,3 +65,63 @@
 .continue-shopping{margin-top:14px;color:#d8d0c0}
 .cart-drawer{overscroll-behavior:contain}
 @media(max-width:650px){.cart-drawer{padding:22px 18px}.cart-item{gap:10px}.cart-license-label select{font-size:9px}.beat-license-label{margin-left:7px;margin-right:7px}.beat-license{font-size:9px}}
+
+
+/* Final photographic hero and fully redesigned shopping bag */
+.visual-hero{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.08) 34%,rgba(0,0,0,.08) 66%,rgba(0,0,0,.42)),url("https://micigo.com/assets/hero-studio-CWkswO6d.jpg") !important;
+  background-size:cover !important;
+  background-position:center 48% !important;
+  background-repeat:no-repeat !important;
+}
+.hero-shade{background:linear-gradient(0deg,#030303 0%,transparent 17%,rgba(0,0,0,.2) 100%)}
+.bag-backdrop{z-index:1000;background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}
+.bag-drawer{width:min(540px,100%);padding:0 30px 28px;background:radial-gradient(ellipse at 85% 0%,rgba(139,99,37,.16),transparent 38%),#090908;border-left:1px solid #a77c37;box-shadow:-28px 0 90px rgba(0,0,0,.8);color:#f5f0e6}
+.bag-topline{height:55px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302719;color:#bfa16a;font-size:9px;letter-spacing:2px}
+.bag-close{width:34px;height:34px;border:1px solid #73572d;background:#100e0a;color:#f0d08c;font-size:24px;line-height:1}
+.bag-title-row{display:flex;align-items:center;justify-content:space-between;padding:27px 0 22px;border-bottom:1px solid #4a3820}
+.bag-title-row h2{margin:7px 0 5px;font-size:29px;letter-spacing:2px}
+.bag-title-row p{margin:0;color:#a89d8a;font-size:11px}
+.bag-count{width:56px;height:56px;display:grid;place-items:center;border:1px solid #9a7136;border-radius:50%;color:#e9bd67;font-size:19px;font-weight:700;box-shadow:inset 0 0 20px #9a71361c}
+.bag-list-heading{display:flex;justify-content:space-between;align-items:center;padding:22px 0 10px;color:#d9bd80;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.bag-list-heading button{border:0;background:none;color:#a99b80;font-size:9px;letter-spacing:1px;text-decoration:underline}
+.bag-items{margin:0 0 14px}
+.bag-item{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:start;gap:15px;padding:17px 0;border-bottom:1px solid #342a1d}
+.bag-thumb{width:88px;height:88px;object-fit:cover;border:1px solid #65502f;border-radius:4px;background:#14110d}
+.bag-item-info{min-width:0}
+.bag-item-title{font-size:13px;font-weight:800;letter-spacing:1.4px;color:#fff}
+.bag-item-meta{margin-top:5px;color:#a99e8d;font-size:9px;letter-spacing:.3px}
+.bag-item-meta span{color:#d4a84e;padding:0 3px}
+.bag-license-label{margin:12px 0 8px;color:#d2ae66;font-size:8px;letter-spacing:1.5px}
+.bag-license-label select{width:100%;max-width:250px;padding:9px 10px;margin-top:5px;border:1px solid #5b4729;border-radius:2px;background:#11100d;color:#f1e7d4;font-size:10px}
+.bag-item-price{padding-top:2px;color:#edc36e;font-size:14px;white-space:nowrap}
+.bag-remove{padding:0;color:#b69b6b;font-size:8px;letter-spacing:1.2px;text-decoration:none}
+.bag-summary{margin:20px 0 12px;padding:17px 18px;background:linear-gradient(115deg,#17130d,#0d0c09);border:1px solid #5e4828}
+.bag-summary>div{display:flex;justify-content:space-between;align-items:center;color:#b4a58c;font-size:9px;letter-spacing:1.5px}
+.bag-summary>div strong{color:#f3e7d0}
+.bag-summary .bag-total{margin-top:15px;padding-top:14px;border-top:1px solid #49371f;color:#f2d18a}
+.bag-summary .bag-total strong{font-size:25px;color:#f0c66c}
+.bag-summary p{margin:12px 0 0;color:#928775;font-size:9px}
+.bag-stripe-button,.bag-paypal-button{height:48px;margin-top:10px;border-radius:2px;font-size:10px;letter-spacing:1.3px}
+.bag-stripe-button{background:linear-gradient(105deg,#9b702e,#f0c66c 50%,#b88839);border:1px solid #f0c66c;color:#100d08}
+.bag-paypal-button{background:#f2c65c;border:1px solid #f2c65c;color:#17120a}
+.bag-continue{margin:15px 0 0;border:0;color:#cbb17c;font-size:9px;letter-spacing:1.4px}
+.bag-secure-note{margin-top:8px;text-align:center;color:#827967;font-size:9px}
+.bag-legal-note{margin-top:20px;padding-top:15px;border-top:1px solid #302719;color:#827967;font-size:9px}
+.bag-empty{padding:55px 10px;text-align:center}
+.bag-empty-icon{width:66px;height:66px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #77592e;border-radius:50%;color:#e5b95f;font-size:30px}
+.bag-empty h3{font-size:14px;letter-spacing:1.8px}
+.bag-empty p{max-width:280px;margin:10px auto 22px;color:#a89d8a;font-size:11px;line-height:1.8}
+.bag-empty button{padding:12px 22px;border:1px solid #b88a3d;background:#15110a;color:#e8c16c;font-size:9px;letter-spacing:1.4px}
+.bag-empty button span{margin-left:10px}
+.header-cart{position:relative}
+.header-cart span{min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border-radius:20px;background:#d6a64b;color:#100d08;font-size:9px;font-weight:800}
+@media(max-width:650px){
+ .bag-drawer{padding:0 18px 22px}
+ .bag-title-row h2{font-size:24px}
+ .bag-item{grid-template-columns:68px minmax(0,1fr) auto;gap:10px}
+ .bag-thumb{width:68px;height:68px}
+ .bag-item-price{font-size:12px}
+ .bag-license-label select{max-width:100%;font-size:9px}
+ .bag-summary{padding:14px}
+}
