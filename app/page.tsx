@@ -44,6 +44,7 @@ export default function Home() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedLicense, setSelectedLicense] = useState<Record<number, LicenseId>>({});
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartReady, setCartReady] = useState(false);
   const [menu, setMenu] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [busy, setBusy] = useState<"stripe" | "paypal" | null>(null);
@@ -51,6 +52,22 @@ export default function Home() {
   const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const stripeFormRef = useRef<{ unmount?: () => void } | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("symmetrical-shop-cart-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved) as CartItem[];
+        const valid = parsed.filter((item) => item && beats.some((beat) => beat.id === item.beat?.id) && licenses.some((license) => license.id === item.license));
+        setCart(valid.map((item) => ({ beat: beats.find((beat) => beat.id === item.beat.id)!, license: item.license })));
+      }
+    } catch { window.localStorage.removeItem("symmetrical-shop-cart-v1"); }
+    setCartReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (cartReady) window.localStorage.setItem("symmetrical-shop-cart-v1", JSON.stringify(cart));
+  }, [cart, cartReady]);
 
   useEffect(() => {
     if (!stripeClientSecret) return;
@@ -98,6 +115,8 @@ export default function Home() {
     setCartOpen(true); setCheckoutError("");
   };
   const removeFromCart = (beatId: number) => setCart((items) => items.filter((item) => item.beat.id !== beatId));
+  const changeCartLicense = (beatId: number, license: LicenseId) => setCart((items) => items.map((item) => item.beat.id === beatId ? { ...item, license } : item));
+  const clearCart = () => { setCart([]); setCheckoutError(""); };
 
   async function checkout(provider: "stripe" | "paypal") {
     if (!cart.length || busy) return;
@@ -159,7 +178,7 @@ export default function Home() {
           const license=licenses.find(l=>l.id===(selectedLicense[beat.id]??"mp3"))!;
           return <article className="beat-tile" key={beat.id}>
             <div className="beat-image"><img src={"/beat-cover-"+Math.min(beat.id,5)+".svg"} alt={beat.title+" beat artwork"}/><span className="genre-pill">{beat.genre}</span><button className="play-preview" onClick={()=>setCheckoutError("Audio preview for "+beat.title+" will be available when its audio file is uploaded.")} aria-label={"Preview "+beat.title}>▶</button><div className="waveform" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{height:(7+((i*17+beat.id*11)%23))+"px"}}/>)}</div></div>
-            <div className="beat-details"><h3>{beat.title}</h3><p>{beat.bpm} BPM <span>·</span> {beat.key}</p><div className="beat-buy-row"><strong>{money(license.price)}<small>+</small></strong><button onClick={()=>addToCart(beat)} aria-label={"Add "+beat.title+" to cart"}>🛒</button></div></div>
+            <div className="beat-details"><h3>{beat.title}</h3><p>{beat.bpm} BPM <span>·</span> {beat.key}</p><div className="beat-buy-row"><strong>{money(license.price)}<small>+</small></strong><button onClick={()=>addToCart(beat)} aria-label={"Add "+beat.title+" to cart"}>🛒</button></div></div><label className="beat-license-label">LICENSE<select className="beat-license" aria-label={"Choose a license for "+beat.title} value={selectedLicense[beat.id]??"mp3"} onChange={e=>setSelectedLicense(current=>({...current,[beat.id]:e.target.value as LicenseId}))}>{licenses.map(option=><option key={option.id} value={option.id}>{option.name} · {money(option.price)}</option>)}</select></label>
           </article>;
         })}
         {!beats.some(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase()))&&<p className="empty-results">No beats found. Try another search or genre.</p>}
@@ -190,14 +209,15 @@ export default function Home() {
     </footer>
 
     {cartOpen&&<div className="cart-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}>
-      <div className="cart-heading"><div><div className="gold-overline">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2></div><button className="close-cart" onClick={()=>setCartOpen(false)} aria-label="Close bag">×</button></div>
+      <div className="cart-heading"><div><div className="gold-overline">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2><p className="cart-subtitle">Your selected beats and licenses</p></div><button className="close-cart" onClick={()=>setCartOpen(false)} aria-label="Close bag">×</button></div>
       {stripeClientSecret?<section className="stripe-embedded-checkout"><div className="gold-overline">SECURE STRIPE CHECKOUT</div><h3>COMPLETE YOUR PAYMENT</h3><div id="stripe-checkout-form"/><button className="back-to-bag" onClick={()=>setStripeClientSecret(null)}>BACK TO BAG</button></section>:!cart.length?<p className="empty-cart">Your bag is empty. Explore the beats and add a license to continue.</p>:<>
-        <div className="cart-items">{cart.map(item=>{const license=licenses.find(l=>l.id===item.license)!;return <div className="cart-item" key={item.beat.id}><div><strong>{item.beat.title}</strong><p>{license.name}</p><button className="remove-item" onClick={()=>removeFromCart(item.beat.id)}>REMOVE</button></div><strong>{money(license.price)}</strong></div>})}</div>
+        <div className="cart-items">{cart.map(item=>{const license=licenses.find(l=>l.id===item.license)!;return <div className="cart-item" key={item.beat.id}><div className="cart-item-info"><strong>{item.beat.title}</strong><label className="cart-license-label">LICENSE<select value={item.license} aria-label={"Change license for "+item.beat.title} onChange={e=>changeCartLicense(item.beat.id,e.target.value as LicenseId)}>{licenses.map(option=><option key={option.id} value={option.id}>{option.name} · {money(option.price)}</option>)}</select></label><button className="remove-item" onClick={()=>removeFromCart(item.beat.id)}>REMOVE ITEM</button></div><strong className="cart-item-price">{money(license.price)}</strong></div>})}</div><button className="clear-cart" onClick={clearCart}>CLEAR BAG</button>
         <div className="cart-total"><span>TOTAL</span><strong>{money(total)}</strong></div>
-        <p className="payment-note">Secure checkout. Available payment methods depend on device, browser and domain verification.</p>
+        <p className="payment-note">Secure checkout. Available payment methods depend on device, browser and domain verification. Your bag is saved on this device.</p>
         <button className="checkout-button" disabled={!!busy} onClick={()=>checkout("stripe")}>{busy==="stripe"?"CONNECTING TO STRIPE…":"PAY WITH CARD / APPLE PAY"}</button>
         <button className="paypal-button" disabled={!!busy} onClick={()=>checkout("paypal")}>{busy==="paypal"?"CONNECTING TO PAYPAL…":"CHECK OUT WITH PAYPAL"}</button>
         {checkoutError&&<p className="checkout-error" role="alert">{checkoutError}</p>}
+        <button className="continue-shopping" onClick={()=>setCartOpen(false)}>CONTINUE SHOPPING</button>
       </>}
       <p className="cart-footnote">Exclusive purchases require acceptance of the separate exclusive-rights agreement before delivery. Earlier valid non-exclusive licenses remain active under their original terms.</p>
     </aside></div>}
