@@ -119,78 +119,88 @@ export default function Home() {
     }
   }
 
-  return <main id="top">
-    <nav className="topbar">
-      <a href="#top" className="brand-lockup"><img src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions" /></a>
-      <div className={menu ? "nav-items nav-open" : "nav-items"}>
-        <a href="#top" onClick={() => setMenu(false)}>HOME</a><a href="#beats" onClick={() => setMenu(false)}>BEATS</a>
-        <a href="#licenses" onClick={() => setMenu(false)}>LICENSING</a><a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
-        <a href="#contact" onClick={() => setMenu(false)}>CONTACT</a>
+  return <main id="top" className="storefront">
+    <header className="store-header">
+      <a className="header-logo" href="#top"><img src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/></a>
+      <nav className={menu ? "main-nav nav-visible" : "main-nav"}>
+        <a className="nav-active" href="#top" onClick={()=>setMenu(false)}>HOME</a>
+        <a href="#beats" onClick={()=>setMenu(false)}>BEATS</a>
+        <a href="#licenses" onClick={()=>setMenu(false)}>LICENSING</a>
+        <a href="#about" onClick={()=>setMenu(false)}>ABOUT</a>
+        <a href="#contact" onClick={()=>setMenu(false)}>CONTACT</a>
+      </nav>
+      <div className="header-actions">
+        <button className="search-toggle" aria-label="Search beats" onClick={()=>{setSearch(search ? "" : " ");document.getElementById("beat-search")?.focus();}}>⌕</button>
+        <button className="header-cart" aria-label={"Shopping cart, "+cart.length+" items"} onClick={()=>setCartOpen(true)}>🛒<span>{cart.length}</span></button>
+        <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">☰</button>
       </div>
-      <label className="nav-search"><span aria-hidden="true">⌕</span><input aria-label="Search beats" placeholder="Search beats" value={search} onChange={(e) => { setSearch(e.target.value); document.getElementById("beats")?.scrollIntoView({ behavior: "smooth" }); }} /></label>
-      <button className="bag-trigger" onClick={() => setCartOpen(true)} aria-label={"Open shopping bag, " + cart.length + " items"}>♧ <span>{cart.length}</span></button>
-      <button className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">☰</button>
-    </nav>
+    </header>
 
-    <section className={"cinema-hero hero-slide-" + activeSlide}>
-      <div className="studio-glow"></div><div className="hero-speaker speaker-left"><i/><b/></div><div className="hero-speaker speaker-right"><i/><b/></div>
-      <div className="hero-console console-left"></div><div className="hero-console console-right"></div>
-      <div className="hero-copy">
-        <img className="hero-logo" src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions" />
-        <p className="hero-kicker">INDEPENDENT SOUND · UNLIMITED VISION</p>
-        <h1>{activeSlide === 1 ? <>OWN YOUR<br/><em>SOUND.</em></> : activeSlide === 2 ? <>MAKE IT<br/><em>TIMELESS.</em></> : <>PREMIUM BEATS<br/><em>FOR CREATORS</em></>}</h1>
-        <p className="hero-description">Elevate your sound with distinctive, high-quality instrumentals.</p>
-        <a href="#beats" className="gold-cta">EXPLORE BEATS <span>→</span></a>
+    <section className="visual-hero">
+      <div className="hero-shade"/>
+      <div className="hero-inner">
+        <img className="hero-brand" src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/>
+        <h1>PREMIUM BEATS</h1>
+        <div className="hero-subtitle">FOR CREATORS</div>
+        <p>Elevate your sound with professional, high-quality beats.</p>
+        <a className="hero-button" href="#beats">EXPLORE BEATS <span>→</span></a>
       </div>
-      <div className="hero-arrows"><button onClick={() => setActiveSlide((activeSlide + 2) % 3)} aria-label="Previous hero slide">‹</button><button onClick={() => setActiveSlide((activeSlide + 1) % 3)} aria-label="Next hero slide">›</button></div>
-      <div className="hero-dots">{[0,1,2].map((n) => <button key={n} className={activeSlide === n ? "selected" : ""} onClick={() => setActiveSlide(n)} aria-label={"Show hero slide " + (n + 1)} />)}</div>
+      <button className="hero-arrow hero-prev" onClick={()=>setActiveSlide((activeSlide+2)%3)} aria-label="Previous slide">‹</button>
+      <button className="hero-arrow hero-next" onClick={()=>setActiveSlide((activeSlide+1)%3)} aria-label="Next slide">›</button>
+      <div className="hero-pagination">{[0,1,2].map(n=><button key={n} className={activeSlide===n?"current":""} onClick={()=>setActiveSlide(n)} aria-label={"Slide "+(n+1)}/>)}</div>
     </section>
 
-    <section className="featured-section" id="beats">
-      <div className="section-title-row"><h2>FEATURED <span>BEATS</span></h2><a href="#all-beats">VIEW ALL BEATS ↗</a></div>
-      <div className="market-controls">
-        <div className="genre-tabs">{["All","Trap","Drill","R&B","Hip Hop","Ambient"].map((item) => <button key={item} className={genre === item ? "active" : ""} onClick={() => setGenre(item)}>{item}</button>)}</div>
-        <span className="result-count">{filtered.length} BEATS</span>
+    <section className="beat-section" id="beats">
+      <div className="line-heading"><h2>FEATURED BEATS</h2><span/><a href="#all-beats">VIEW ALL BEATS <b>→</b></a></div>
+      <div className="beat-toolbar">
+        <label className="search-field"><span>⌕</span><input id="beat-search" value={search.trim()} onChange={e=>setSearch(e.target.value)} placeholder="Search beats"/></label>
+        <div className="genre-filter">{["All","Trap","Drill","R&B","Hip Hop","Ambient"].map(g=><button key={g} className={genre===g?"chosen":""} onClick={()=>setGenre(g)}>{g}</button>)}</div>
       </div>
-      <div className="market-grid" id="all-beats">
-        {filtered.map((beat, index) => {
-          const choice = selectedLicense[beat.id] ?? "mp3";
-          const license = licenses.find((item) => item.id === choice)!;
-          return <article className="market-card" key={beat.id}>
-            <div className={"artwork " + beat.color}><span className="artwork-index">0{index + 1}</span><span className="artwork-monogram">S</span><span className="artwork-title">{beat.title}</span><span className="artwork-stamp">SYMMETRICAL AUDIO</span><span className="preview-unavailable" title="Upload an audio preview file to enable playback">PREVIEW FILE REQUIRED</span></div>
-            <div className="market-card-info"><div><h3>{beat.title}</h3><p>{beat.genre} · {beat.bpm} BPM · {beat.key}</p></div><strong>{money(license.price)}</strong></div>
-            <label className="license-label" htmlFor={"license-" + beat.id}>LICENSE TYPE</label>
-            <select id={"license-" + beat.id} value={choice} onChange={(e) => setSelectedLicense((current) => ({ ...current, [beat.id]: e.target.value as LicenseId }))}>
-              {licenses.map((item) => <option key={item.id} value={item.id}>{item.name} — {money(item.price)}</option>)}
-            </select>
-            <button className="market-add" onClick={() => addToCart(beat)}>ADD TO BAG <span>＋</span></button>
+      <div className="beat-grid" id="all-beats">
+        {beats.filter(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase())).map((beat,index)=>{
+          const license=licenses.find(l=>l.id===(selectedLicense[beat.id]??"mp3"))!;
+          return <article className="beat-tile" key={beat.id}>
+            <div className="beat-image"><img src={"/beat-cover-"+Math.min(beat.id,5)+".svg"} alt={beat.title+" beat artwork"}/><span className="genre-pill">{beat.genre}</span><button className="play-preview" onClick={()=>setCheckoutError("Audio preview for "+beat.title+" will be available when its audio file is uploaded.")} aria-label={"Preview "+beat.title}>▶</button><div className="waveform" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{height:(7+((i*17+beat.id*11)%23))+"px"}}/>)}</div></div>
+            <div className="beat-details"><h3>{beat.title}</h3><p>{beat.bpm} BPM <span>·</span> {beat.key}</p><div className="beat-buy-row"><strong>{money(license.price)}<small>+</small></strong><button onClick={()=>addToCart(beat)} aria-label={"Add "+beat.title+" to cart"}>🛒</button></div></div>
+            <label className="sr-only" htmlFor={"license-"+beat.id}>License for {beat.title}</label><select className="beat-license" id={"license-"+beat.id} value={selectedLicense[beat.id]??"mp3"} onChange={e=>setSelectedLicense(v=>({...v,[beat.id]:e.target.value as LicenseId}))}>{licenses.map(l=><option key={l.id} value={l.id}>{l.name} — {money(l.price)}</option>)}</select>
           </article>;
         })}
-        {!filtered.length && <p className="no-results">No beats match that search. Try another title or genre.</p>}
+        {!beats.some(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase()))&&<p className="empty-results">No beats found. Try another search or genre.</p>}
       </div>
+      {checkoutError && !cartOpen && <p className="inline-notice" role="status">{checkoutError}</p>}
     </section>
 
-    <section className="license-showcase" id="licenses">
-      <div className="license-heading"><p className="gold-overline">CHOOSE YOUR RIGHTS</p><h2>LICENSING <em>OPTIONS</em></h2><p>Clear terms. Flexible options. Your next release starts here.</p></div>
-      <div className="license-panels">
-        <article><span className="license-symbol">♫</span><p className="license-number">01 / MP3 LEASE</p><h3>€25</h3><h4>MP3 LEASE</h4><ul><li>Tagged MP3 delivery</li><li>Non-exclusive rights</li><li>Commercial use</li><li>5,000–10,000 streams</li></ul><button onClick={() => addToCart(beats[0], "mp3")}>SELECT MP3 LEASE</button></article>
-        <article className="popular-license"><div className="popular-ribbon">MOST POPULAR</div><span className="license-symbol">◖♫◗</span><p className="license-number">02 / WAV + MP3</p><h3>€45</h3><h4>WAV + MP3 LEASE</h4><ul><li>Tagged WAV + MP3 delivery</li><li>Non-exclusive rights</li><li>Commercial use</li><li>High-quality formats</li></ul><button onClick={() => addToCart(beats[0], "wav")}>SELECT WAV + MP3</button></article>
-        <article><span className="license-symbol">♛</span><p className="license-number">03 / EXCLUSIVE</p><h3>€450</h3><h4>EXCLUSIVE LICENSE</h4><ul><li>Exclusive rights transfer</li><li>Written transfer agreement</li><li>Earlier valid leases remain</li><li>No new leases after transfer</li></ul><button onClick={() => addToCart(beats[0], "exclusive")}>SELECT EXCLUSIVE</button></article>
+    <section className="license-section" id="licenses">
+      <div className="line-heading"><h2>LICENSING OPTIONS</h2><span/><a href="#licenses">LEARN MORE <b>→</b></a></div>
+      <div className="license-grid">
+        <article className="license-card"><div className="license-icon">♫</div><div className="license-price">€25</div><h3>MP3 LEASE</h3><ul><li>Non-Exclusive Rights</li><li>Streaming Limit: 5K – 10K</li></ul><button onClick={()=>addToCart(beats[0],"mp3")}>ADD TO CART</button></article>
+        <article className="license-card highlighted"><div className="popular-tag">MOST POPULAR</div><div className="license-icon">〽</div><div className="license-price">€45</div><h3>WAV + MP3 LEASE</h3><ul><li>Non-Exclusive Rights</li><li>WAV & MP3 Formats</li></ul><button onClick={()=>addToCart(beats[0],"wav")}>ADD TO CART</button></article>
+        <article className="license-card"><div className="license-icon">♛</div><div className="license-price">€450</div><h3>EXCLUSIVE LICENCE</h3><ul><li>Full Ownership Rights*</li><li>Unlimited Use</li></ul><button onClick={()=>addToCart(beats[0],"exclusive")}>ADD TO CART</button></article>
       </div>
+      <p className="license-clarifier">*Exclusive transfer is subject to the written agreement. Earlier valid non-exclusive licenses remain in force under their original terms.</p>
     </section>
 
-    <section className="about-strip" id="about"><p className="gold-overline">THE SYMMETRICAL SOUND</p><h2>YOUR SOUND.<br/><em>YOUR SIGNATURE.</em></h2><p>Distinctive production for artists building something that lasts.</p><a className="outline-cta" href="https://www.instagram.com/symmetrical_drp" target="_blank" rel="noreferrer">CONNECT WITH US ↗</a></section>
-    <section className="trust-strip"><div>♢ <span><b>SECURE PAYMENTS</b><small>Powered by Stripe & PayPal</small></span></div><div className="payment-brands">VISA　●●　 Pay　G Pay　PayPal</div><div>◉ <span><b>PRODUCER SUPPORT</b><small>Get in touch anytime</small></span></div><a href="mailto:hello@symmetricalbeats.com">CONTACT US →</a></section>
-    <footer className="site-footer" id="contact"><a href="#top"><img src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/></a><div><a href="#top">HOME</a><a href="#beats">BEATS</a><a href="#licenses">LICENSING</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div><p>YOUR SOUND. YOUR SIGNATURE.</p><small>© {new Date().getFullYear()} SYMMETRICAL MUSIC PRODUCTIONS</small></footer>
+    <section className="service-bar">
+      <div className="service-item"><span className="service-icon">♢</span><div><b>Secure Payments</b><small>Powered by Stripe & PayPal</small></div></div>
+      <div className="payment-logos"><b>VISA</b><b className="mastercard">●●</b><b> Pay</b><b className="gpay">G Pay</b><b className="paypal-word">PayPal</b></div>
+      <div className="service-item support-item"><span className="service-icon">♧</span><div><b>24/7 Support</b><small>Get in touch anytime</small></div></div>
+      <a className="contact-button" href="mailto:hello@symmetricalbeats.com">CONTACT US <span>→</span></a>
+    </section>
+    <footer className="store-footer" id="contact">
+      <a href="#top" className="footer-brand"><img src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/></a>
+      <nav><a href="#top">Home</a><a href="#beats">Beats</a><a href="#licenses">Licensing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <div className="social-links"><a href="https://www.instagram.com/symmetrical_drp" target="_blank" rel="noreferrer" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="SoundCloud">☁</a><a href="#" aria-label="X">𝕏</a><p>YOUR SOUND. YOUR SIGNATURE.</p></div>
+    </footer>
 
-    {cartOpen && <div className="cart-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}>
-      <div className="cart-heading"><div><div className="gold-overline">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2></div><button className="close-cart" onClick={() => setCartOpen(false)} aria-label="Close bag">×</button></div>
-      {stripeClientSecret ? <section className="stripe-embedded-checkout"><div className="gold-overline">SECURE STRIPE CHECKOUT</div><h3>COMPLETE YOUR PAYMENT</h3><div id="stripe-checkout-form"/><button className="back-to-bag" onClick={() => setStripeClientSecret(null)}>BACK TO BAG</button></section> : !cart.length ? <p className="empty-cart">Your bag is empty. Explore the collection and select a beat to get started.</p> : <>
-        <div className="cart-items">{cart.map((item) => { const license = licenses.find((entry) => entry.id === item.license)!; return <div className="cart-item" key={item.beat.id}><div><strong>{item.beat.title}</strong><p>{license.name}</p><button className="remove-item" onClick={() => removeFromCart(item.beat.id)}>REMOVE</button></div><strong>{money(license.price)}</strong></div>; })}</div>
-        <div className="cart-total"><span>TOTAL</span><strong>{money(total)}</strong></div><p className="payment-note">Secure checkout. Available payment methods depend on device, browser and Stripe domain verification.</p>
-        <button className="checkout-button" disabled={!!busy} onClick={() => checkout("stripe")}>{busy === "stripe" ? "CONNECTING TO STRIPE…" : "PAY WITH CARD / APPLE PAY"}</button>
-        <button className="paypal-button" disabled={!!busy} onClick={() => checkout("paypal")}>{busy === "paypal" ? "CONNECTING TO PAYPAL…" : "CHECK OUT WITH PAYPAL"}</button>
-        {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
+    {cartOpen&&<div className="cart-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}>
+      <div className="cart-heading"><div><div className="gold-overline">YOUR SELECTION</div><h2>YOUR BAG <span>({cart.length})</span></h2></div><button className="close-cart" onClick={()=>setCartOpen(false)} aria-label="Close bag">×</button></div>
+      {stripeClientSecret?<section className="stripe-embedded-checkout"><div className="gold-overline">SECURE STRIPE CHECKOUT</div><h3>COMPLETE YOUR PAYMENT</h3><div id="stripe-checkout-form"/><button className="back-to-bag" onClick={()=>setStripeClientSecret(null)}>BACK TO BAG</button></section>:!cart.length?<p className="empty-cart">Your bag is empty. Explore the beats and add a license to continue.</p>:<>
+        <div className="cart-items">{cart.map(item=>{const license=licenses.find(l=>l.id===item.license)!;return <div className="cart-item" key={item.beat.id}><div><strong>{item.beat.title}</strong><p>{license.name}</p><button className="remove-item" onClick={()=>removeFromCart(item.beat.id)}>REMOVE</button></div><strong>{money(license.price)}</strong></div>})}</div>
+        <div className="cart-total"><span>TOTAL</span><strong>{money(total)}</strong></div>
+        <p className="payment-note">Secure checkout. Available payment methods depend on device, browser and domain verification.</p>
+        <button className="checkout-button" disabled={!!busy} onClick={()=>checkout("stripe")}>{busy==="stripe"?"CONNECTING TO STRIPE…":"PAY WITH CARD / APPLE PAY"}</button>
+        <button className="paypal-button" disabled={!!busy} onClick={()=>checkout("paypal")}>{busy==="paypal"?"CONNECTING TO PAYPAL…":"CHECK OUT WITH PAYPAL"}</button>
+        {checkoutError&&<p className="checkout-error" role="alert">{checkoutError}</p>}
       </>}
       <p className="cart-footnote">Exclusive purchases require acceptance of the separate exclusive-rights agreement before delivery. Earlier valid non-exclusive licenses remain active under their original terms.</p>
     </aside></div>}
