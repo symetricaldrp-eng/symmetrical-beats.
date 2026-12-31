@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     const captureResponse = await fetch(origin + "/v2/checkout/orders/" + encodeURIComponent(token) + "/capture", { method: "POST", headers: { Authorization: "Bearer " + tokenData.access_token, "Content-Type": "application/json" } });
     const capture = await captureResponse.json();
     if (!captureResponse.ok || capture.status !== "COMPLETED") throw new Error("PayPal payment was not completed.");
-    return NextResponse.redirect(baseUrl + "/?checkout=success&provider=paypal");
+    return NextResponse.redirect(baseUrl + "/purchase-complete?provider=paypal&order_id=" + encodeURIComponent(token));
   } catch (error) {
     console.error("PayPal capture error", error);
     return NextResponse.redirect(baseUrl + "/?checkout=paypal-error");
