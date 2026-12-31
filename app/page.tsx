@@ -41,6 +41,7 @@ const money = (amount: number) => "€" + amount.toFixed(2);
 export default function Home() {
   const [genre, setGenre] = useState("All");
   const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [selectedLicense, setSelectedLicense] = useState<Record<number, LicenseId>>({});
   const [cart, setCart] = useState<CartItem[]>([]);
   const [menu, setMenu] = useState(false);
@@ -130,19 +131,20 @@ export default function Home() {
         <a href="#contact" onClick={()=>setMenu(false)}>CONTACT</a>
       </nav>
       <div className="header-actions">
-        <button className="search-toggle" aria-label="Search beats" onClick={()=>{setSearch(search ? "" : " ");document.getElementById("beat-search")?.focus();}}>⌕</button>
+        <button className="search-toggle" aria-label="Search beats" onClick={()=>setSearchOpen((open)=>!open)}>⌕</button>
         <button className="header-cart" aria-label={"Shopping cart, "+cart.length+" items"} onClick={()=>setCartOpen(true)}>🛒<span>{cart.length}</span></button>
         <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">☰</button>
       </div>
     </header>
+    {searchOpen&&<div className="search-overlay"><label htmlFor="beat-search">SEARCH THE BEAT STORE</label><div><input id="beat-search" autoFocus value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search beats, genres or BPM"/><button onClick={()=>{setSearch("");setSearchOpen(false)}} aria-label="Close search">×</button></div></div>}
 
     <section className="visual-hero">
       <div className="hero-shade"/>
       <div className="hero-inner">
         <img className="hero-brand" src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/>
-        <h1>PREMIUM BEATS</h1>
-        <div className="hero-subtitle">FOR CREATORS</div>
-        <p>Elevate your sound with professional, high-quality beats.</p>
+        <h1>{["PREMIUM BEATS","FIND YOUR SOUND","MADE FOR CREATORS"][activeSlide]}</h1>
+        <div className="hero-subtitle">{["FOR CREATORS","BUILT FOR YOUR VISION","YOUR SOUND. YOUR SIGNATURE."][activeSlide]}</div>
+        <p>{["Elevate your sound with professional, high-quality beats.","Discover distinctive sounds for your next release.","Premium production. Unmistakable identity."][activeSlide]}</p>
         <a className="hero-button" href="#beats">EXPLORE BEATS <span>→</span></a>
       </div>
       <button className="hero-arrow hero-prev" onClick={()=>setActiveSlide((activeSlide+2)%3)} aria-label="Previous slide">‹</button>
@@ -152,17 +154,12 @@ export default function Home() {
 
     <section className="beat-section" id="beats">
       <div className="line-heading"><h2>FEATURED BEATS</h2><span/><a href="#all-beats">VIEW ALL BEATS <b>→</b></a></div>
-      <div className="beat-toolbar">
-        <label className="search-field"><span>⌕</span><input id="beat-search" value={search.trim()} onChange={e=>setSearch(e.target.value)} placeholder="Search beats"/></label>
-        <div className="genre-filter">{["All","Trap","Drill","R&B","Hip Hop","Ambient"].map(g=><button key={g} className={genre===g?"chosen":""} onClick={()=>setGenre(g)}>{g}</button>)}</div>
-      </div>
       <div className="beat-grid" id="all-beats">
         {beats.filter(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase())).map((beat,index)=>{
           const license=licenses.find(l=>l.id===(selectedLicense[beat.id]??"mp3"))!;
           return <article className="beat-tile" key={beat.id}>
             <div className="beat-image"><img src={"/beat-cover-"+Math.min(beat.id,5)+".svg"} alt={beat.title+" beat artwork"}/><span className="genre-pill">{beat.genre}</span><button className="play-preview" onClick={()=>setCheckoutError("Audio preview for "+beat.title+" will be available when its audio file is uploaded.")} aria-label={"Preview "+beat.title}>▶</button><div className="waveform" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{height:(7+((i*17+beat.id*11)%23))+"px"}}/>)}</div></div>
             <div className="beat-details"><h3>{beat.title}</h3><p>{beat.bpm} BPM <span>·</span> {beat.key}</p><div className="beat-buy-row"><strong>{money(license.price)}<small>+</small></strong><button onClick={()=>addToCart(beat)} aria-label={"Add "+beat.title+" to cart"}>🛒</button></div></div>
-            <label className="sr-only" htmlFor={"license-"+beat.id}>License for {beat.title}</label><select className="beat-license" id={"license-"+beat.id} value={selectedLicense[beat.id]??"mp3"} onChange={e=>setSelectedLicense(v=>({...v,[beat.id]:e.target.value as LicenseId}))}>{licenses.map(l=><option key={l.id} value={l.id}>{l.name} — {money(l.price)}</option>)}</select>
           </article>;
         })}
         {!beats.some(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase()))&&<p className="empty-results">No beats found. Try another search or genre.</p>}
