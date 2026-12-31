@@ -155,7 +155,7 @@ export default function Home() {
     <section className="beat-section" id="beats">
       <div className="line-heading"><h2>FEATURED BEATS</h2><span/><a href="#all-beats">VIEW ALL BEATS <b>→</b></a></div>
       <div className="beat-grid" id="all-beats">
-        {beats.filter(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase())).map((beat,index)=>{
+        {beats.slice(0,5).filter(b=>(genre==="All"||b.genre===genre)&&(b.title+" "+b.genre+" "+b.bpm+" "+b.key).toLowerCase().includes(search.trim().toLowerCase())).map((beat,index)=>{
           const license=licenses.find(l=>l.id===(selectedLicense[beat.id]??"mp3"))!;
           return <article className="beat-tile" key={beat.id}>
             <div className="beat-image"><img src={"/beat-cover-"+Math.min(beat.id,5)+".svg"} alt={beat.title+" beat artwork"}/><span className="genre-pill">{beat.genre}</span><button className="play-preview" onClick={()=>setCheckoutError("Audio preview for "+beat.title+" will be available when its audio file is uploaded.")} aria-label={"Preview "+beat.title}>▶</button><div className="waveform" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{height:(7+((i*17+beat.id*11)%23))+"px"}}/>)}</div></div>
