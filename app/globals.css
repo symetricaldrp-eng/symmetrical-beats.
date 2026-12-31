@@ -159,3 +159,43 @@
 .agreement-spinner{width:28px;height:28px;margin:0 auto 15px;border:2px solid #6c522c;border-top-color:#e3bd70;border-radius:50%;animation:agreement-spin .8s linear infinite}
 @keyframes agreement-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.agreement-page{padding:30px 15px 55px}.agreement-brand{margin-bottom:38px;letter-spacing:4px}.agreement-purchase{grid-template-columns:1fr;gap:6px}.agreement-purchase strong{margin-bottom:8px}.agreement-sign{padding:18px}}
+
+
+/* Photographic black-and-gold storefront hero */
+.visual-hero{
+  isolation:isolate;
+  background:#050403 !important;
+  overflow:hidden;
+}
+.visual-hero::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-2%;
+  background-image:url("https://images.unsplash.com/photo-1760780567530-389d8a3fba75?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400");
+  background-size:cover;
+  background-position:center 52%;
+  background-repeat:no-repeat;
+  filter:contrast(1.28) saturate(.78) sepia(.34) brightness(.62);
+  transform:scale(1.025);
+}
+.visual-hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.12) 34%,rgba(0,0,0,.12) 66%,rgba(0,0,0,.68)),
+    linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,.04) 34%,rgba(0,0,0,.1) 68%,#030303 100%),
+    radial-gradient(ellipse at 50% 40%,rgba(194,137,47,.18),transparent 58%);
+}
+.visual-hero .hero-shade{z-index:1;background:linear-gradient(0deg,#030303 0%,transparent 14%,transparent 78%,rgba(0,0,0,.16) 100%)}
+.visual-hero .hero-inner{z-index:2}
+.visual-hero .hero-arrow,.visual-hero .hero-pagination{z-index:3}
+.hero-inner h1{text-shadow:0 3px 16px #000,0 0 24px #000}
+.hero-subtitle{text-shadow:0 2px 12px #000}
+.beat-tile,.license-card{box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(221,174,88,.04)}
+@media(max-width:650px){
+ .visual-hero::before{background-position:center 50%;filter:contrast(1.2) saturate(.75) sepia(.3) brightness(.56)}
+}
