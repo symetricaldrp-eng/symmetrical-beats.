@@ -205,18 +205,18 @@ export default function Home() {
     <footer className="store-footer" id="contact">
       <a href="#top" className="footer-brand"><img src="/symmetrical-logo.svg" alt="SYMMETRICAL Music Productions"/></a>
       <nav><a href="#top">Home</a><a href="#beats">Beats</a><a href="#licenses">Licensing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-      <div className="social-links">
-        <a href="https://www.instagram.com/symmetrical_drp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.7" cy="6.5" r="1.1" fill="currentColor"/></svg>
+      <div className="social-links" aria-label="Follow SYMMETRICAL">
+        <a href="https://www.instagram.com/symmetrical_drp/" target="_blank" rel="noopener noreferrer" aria-label="Follow SYMMETRICAL on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.7" cy="6.5" r="1.1" fill="currentColor"/></svg>
         </a>
-        <a href="https://www.youtube.com/@symmetricaldrp" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 7.1a2.8 2.8 0 0 0-2-2C17.5 4.6 12 4.6 12 4.6s-5.5 0-7.3.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.2 12a29 29 0 0 0 .5 4.9 2.8 2.8 0 0 0 2 2c1.8.5 7.3.5 7.3.5s5.5 0 7.3-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.9 29 29 0 0 0-.5-4.9Z" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m10 8.8 5 3.2-5 3.2Z" fill="currentColor"/></svg>
+        <a href="https://www.youtube.com/@symmetricaldrp" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to SYMMETRICAL on YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M21.3 7.1a2.8 2.8 0 0 0-2-2C17.5 4.6 12 4.6 12 4.6s-5.5 0-7.3.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.2 12a29 29 0 0 0 .5 4.9 2.8 2.8 0 0 0 2 2c1.8.5 7.3.5 7.3.5s5.5 0 7.3-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.9 29 29 0 0 0-.5-4.9Z" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m10 8.8 5 3.2-5 3.2Z" fill="currentColor"/></svg>
         </a>
-        <a href="https://www.tiktok.com/@symmetrical_drp" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.1a4.2 4.2 0 1 1-3.5-4.1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/><path d="M14 3c.4 3.1 2.2 4.9 5 5.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg>
+        <a href="https://www.tiktok.com/@symmetrical_drp" target="_blank" rel="noopener noreferrer" aria-label="Follow SYMMETRICAL on TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M14 3v11.1a4.2 4.2 0 1 1-3.5-4.1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/><path d="M14 3c.4 3.1 2.2 4.9 5 5.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg>
         </a>
         <p>YOUR SOUND. YOUR SIGNATURE.</p>
-      </div>
+      </div>/div>
     </footer>
 
     {cartOpen&&<div className="cart-backdrop bag-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer bag-drawer" onClick={e=>e.stopPropagation()}>
