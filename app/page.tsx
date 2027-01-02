@@ -33,7 +33,7 @@ const beats: Beat[] = [
   { id: 2, title: "NO LIMITS", genre: "Drill", bpm: 142, key: "D Minor", color: "gold-two" },
   { id: 3, title: "AFTER HOURS", genre: "R&B", bpm: 95, key: "G Minor", color: "gold-three" },
   { id: 4, title: "THE CROWN", genre: "Hip Hop", bpm: 90, key: "C Minor", color: "gold-four" },
-  { id: 5, title: "DREAMSCAPE", genre: "Ambient", bpm: 80, key: "A Minor", color: "gold-five" },
+  { id: 5, title: "DREAMSCAPE", genre: "Afrobeats", bpm: 80, key: "A Minor", color: "gold-five" },
   { id: 6, title: "SLOW MOTION", genre: "R&B", bpm: 88, key: "E Minor", color: "gold-six" },
 ];
 const money = (amount: number) => "€" + amount.toFixed(2);
