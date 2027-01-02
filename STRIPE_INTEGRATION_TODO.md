@@ -32,7 +32,7 @@ Never commit secret keys to GitHub or paste them into source files.
 | `integration_identifier` | `custom_embedded_web_0001` |
 | `return_url` | Existing success destination, reused as `/?checkout=success&session_id={CHECKOUT_SESSION_ID}` |
 | `line_items` | Existing dynamic cart items and server-side EUR prices preserved |
-| `payment_method_types` | Existing `card` restriction preserved |
+| `payment_method_types` | Removed so Stripe Dashboard dynamic payment methods can select eligible methods and wallets, including Apple Pay |
 | `metadata.items` | Existing cart item metadata preserved |
 
 `payment_method_collection` is omitted because this store uses one-time `payment` mode; Stripe only accepts that parameter for subscription mode.
@@ -44,7 +44,7 @@ Never commit secret keys to GitHub or paste them into source files.
 3. Redeploy after adding or changing environment variables.
 4. In Stripe, verify that Checkout Form is enabled for your account and test the embedded form in test mode.
 5. Test successful payments, declines, refreshes, and the return URL using Stripe test cards. For example, use Stripe's standard successful test card `4242 4242 4242 4242`, a future expiry date, any CVC and a valid test postal code. Never use real card details in test mode.
-6. Confirm the account's payment methods and wallet eligibility. Apple Pay availability depends on the customer's device/browser, Stripe account settings and verified production domain.
+6. In Stripe Dashboard → Settings → Payment methods, enable Cards and Apple Pay where available. In Payment method domains, register every production domain that displays the embedded form (for the current Vercel production alias: `symmetrical-beats-symmetrical1.vercel.app`). Apple Pay availability also depends on the buyer's supported Apple device/browser and an active Apple Pay wallet.
 7. Add a Stripe webhook with signature verification before treating a payment as paid. Handle `checkout.session.completed` and any asynchronous success events you enable.
 8. Persist paid orders and payment status, then securely deliver the purchased tagged MP3/WAV files. Do not rely on the browser return page alone for fulfillment.
 9. Add the separate exclusive-license agreement acceptance and store its accepted version with the order before delivering exclusive rights.
