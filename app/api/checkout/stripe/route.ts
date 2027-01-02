@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const session = await stripe.checkout.sessions.create({
       ui_mode: "form",
       mode: "payment",
-      payment_method_types: ["card"],
+      // Let Stripe Dashboard dynamic payment methods choose eligible methods and wallets (including Apple Pay).
       line_items: lineItems,
       billing_address_collection: "auto",
       phone_number_collection: { enabled: false },
