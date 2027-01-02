@@ -216,7 +216,7 @@ export default function Home() {
           <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M14 3v11.1a4.2 4.2 0 1 1-3.5-4.1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/><path d="M14 3c.4 3.1 2.2 4.9 5 5.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg>
         </a>
         <p>YOUR SOUND. YOUR SIGNATURE.</p>
-      </div>/div>
+      </div>
     </footer>
 
     {cartOpen&&<div className="cart-backdrop bag-backdrop" onClick={()=>setCartOpen(false)}><aside className="cart-drawer bag-drawer" onClick={e=>e.stopPropagation()}>
